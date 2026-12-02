@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Content admin (prototype) | Coral Montessori</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ .adm{max-width:960px;margin:0 auto;padding:32px 20px}
+ .tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+ .tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+ .tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+ .panel{display:none}.panel.on{display:block}
+ .f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem;margin-bottom:12px}
+ .f input,.f textarea,.f select{font:inherit;font-weight:400;padding:10px;border:1px solid #D9CBCA;border-radius:10px}
+ .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+ .item small{color:var(--muted)}
+ .warn{background:#FFF4E5;border:1px solid #F5C48A;border-radius:12px;padding:12px 16px;font-size:.9rem;margin-bottom:18px}
+ .export{background:var(--soft);border-radius:14px;padding:18px;margin-top:20px}
+ .export label{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}
+ .btn.small{padding:.4rem .9rem;font-size:.82rem}
+ @media (max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="admin">
+<main class="adm">
+ <p class="eyebrow">Content admin: prototype</p>
+ <h1 style="font-size:2.2rem">Edit testimonials, news and events</h1>
+ <div class="warn"><b>Prototype.</b> Changes are made in this browser and kept until you close the page. You can download them as Excel or JavaScript (see the bottom of each tab). Publishing them to the live website is not connected yet: a static website cannot save changes by itself, so this needs the backend. Until then, the downloaded file has to be placed on the website manually.</div>
+ <div class="tabs">
+  <button class="on" data-tab="t" onclick="tab('t')">Parent testimonials</button>
+  <button data-tab="n" onclick="tab('n')">News &amp; events</button>
+ </div>
+
+ <section class="panel on" id="p-t">
+  <div class="card">
+   <h3 id="t-title">Add a testimonial</h3>
+   <p class="note" style="margin-bottom:12px">Only add quotes the parent has agreed to in writing.</p>
+   <form id="t-form">
+    <label class="f">Quote<textarea name="quote" rows="3" required></textarea></label>
+    <div class="row">
+     <label class="f">Parent name or initials<input name="name" required></label>
+     <label class="f">Programme (optional, type it)<input name="programme" placeholder="e.g. Pre-KG"></label>
+    </div>
+    <label class="f" style="flex-direction:row;align-items:center;font-weight:500"><input type="checkbox" name="consent" required style="margin-right:8px"> Parent has given written consent to publish this quote</label>
+    <input type="hidden" name="idx" value="">
+    <div class="actions"><button class="btn" type="submit" id="t-save">Add testimonial</button><button class="btn ghost" type="button" onclick="resetT()">Clear</button></div>
+   </form>
+  </div>
+  <div class="card" style="margin-top:18px"><div id="t-list"></div></div>
+ </section>
+
+ <section class="panel" id="p-n">
+  <div class="card">
+   <h3 id="n-title">Add a news item</h3>
+   <form id="n-form">
+    <div class="row">
+     <label class="f">Date<input type="date" name="date" required></label>
+     <label class="f">Type of event (type your own)<input name="type" placeholder="e.g. Green Day, Red Day, Annual Day" required></label>
+    </div>
+    <label class="f">Title<input name="title" required></label>
+    <label class="f">Description<textarea name="body" rows="3"></textarea></label>
+    <label class="f">Photos and videos<input type="file" name="files" accept="image/*,video/*" multiple id="n-files"></label>
+    <p class="note" id="n-files-note">To show a file on the site, copy it into <code>assets/news/</code> with the same file name.</p>
+    <input type="hidden" name="idx" value="">
+    <div class="actions"><button class="btn" type="submit">Add news item</button><button class="btn ghost" type="button" onclick="resetN()">Clear</button></div>
+   </form>
+  </div>
+  <div class="card" style="margin-top:18px"><div id="n-list"></div></div>
+ </section>
+
+ <div class="export">
+  <h3>Download your changes</h3>
+  <label><input type="radio" name="fmt" value="xlsx" checked> Excel file (.xlsx): one workbook with a Testimonials sheet and a News sheet. You can edit it in Excel and load it back here.</label>
+  <label><input type="radio" name="fmt" value="js"> JavaScript files (.js): testimonials.js and news.js. These are the files the website reads.</label>
+  <div class="actions" style="margin-top:12px">
+   <button class="btn" onclick="download()">Download</button>
+   <label class="btn ghost small" style="cursor:pointer">Load an Excel file<input type="file" accept=".xlsx" hidden onchange="loadXlsx(this.files[0])"></label>
+  </div>
+  <p class="note" style="margin-top:10px" id="status"></p>
+ </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="content/testimonials.js"></script>
+<script src="content/news.js"></script>
+<script>
+var T=(window.CORAL_TESTIMONIALS||[]).slice(), N=(window.CORAL_NEWS||[]).slice(), pendingMedia=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function say(m){document.getElementById('status').textContent=m;}
+function tab(k){
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===k)});
+ document.getElementById('p-t').classList.toggle('on',k==='t');
+ document.getElementById('p-n').classList.toggle('on',k==='n');
+}
+function renderT(){
+ document.getElementById('t-list').innerHTML = T.length ? T.map(function(t,i){
+  return '<div class="item"><div><b>&ldquo;'+esc(t.quote)+'&rdquo;</b><br><small>'+esc(t.name)+(t.programme?' · '+esc(t.programme):'')+'</small></div>'
+  +'<div style="display:flex;gap:8px"><button class="btn small ghost" onclick="editT('+i+')">Edit</button><button class="btn small ghost" onclick="delT('+i+')">Delete</button></div></div>';
+ }).join('') : '<p class="note">No testimonials yet. The site shows placeholders until you add some.</p>';
+}
+function resetT(){var f=document.getElementById('t-form');f.reset();f.idx.value='';document.getElementById('t-title').textContent='Add a testimonial';document.getElementById('t-save').textContent='Add testimonial';}
+function editT(i){var t=T[i],f=document.getElementById('t-form');f.quote.value=t.quote;f.name.value=t.name;f.programme.value=t.programme||'';f.consent.checked=true;f.idx.value=i;document.getElementById('t-title').textContent='Edit testimonial';document.getElementById('t-save').textContent='Save changes';window.scrollTo(0,0);}
+function delT(i){if(confirm('Delete this testimonial?')){T.splice(i,1);renderT();resetT();}}
+document.getElementById('t-form').addEventListener('submit',function(e){
+ e.preventDefault();var f=new FormData(e.target);
+ var item={quote:f.get('quote').trim(),name:f.get('name').trim(),programme:(f.get('programme')||'').trim()};
+ var idx=f.get('idx'); if(idx!==''){T[+idx]=item;}else{T.push(item);} renderT(); resetT(); say('Testimonial saved in this browser.');
+});
+function renderN(){
+ var sorted=N.map(function(n,i){return {n:n,i:i}}).sort(function(a,b){return a.n.date<b.n.date?1:-1});
+ document.getElementById('n-list').innerHTML = N.length ? sorted.map(function(o){var n=o.n,i=o.i;
+  return '<div class="item"><div><span class="tagpill">'+esc(n.type)+'</span> <b>'+esc(n.title)+'</b><br><small>'+esc(n.date)+' · '+((n.media||[]).length)+' media file(s)</small></div>'
+  +'<div style="display:flex;gap:8px"><button class="btn small ghost" onclick="editN('+i+')">Edit</button><button class="btn small ghost" onclick="delN('+i+')">Delete</button></div></div>';
+ }).join('') : '<p class="note">No news items yet.</p>';
+}
+function resetN(){var f=document.getElementById('n-form');f.reset();f.idx.value='';pendingMedia=[];document.getElementById('n-files-note').textContent='To show a file on the site, copy it into assets/news/ with the same file name.';document.getElementById('n-title').textContent='Add a news item';}
+function editN(i){var n=N[i],f=document.getElementById('n-form');f.date.value=n.date;f.type.value=n.type;f.title.value=n.title;f.body.value=n.body||'';f.idx.value=i;pendingMedia=(n.media||[]).slice();document.getElementById('n-title').textContent='Edit news item';window.scrollTo(0,0);}
+function delN(i){if(confirm('Delete this item?')){N.splice(i,1);renderN();resetN();}}
+document.getElementById('n-files').addEventListener('change',function(e){
+ pendingMedia=Array.prototype.map.call(e.target.files,function(file){
+  return {type:file.type.indexOf('video')===0?'video':'image',src:'assets/news/'+file.name,alt:file.name};
+ });
+ document.getElementById('n-files-note').textContent=pendingMedia.length+' file(s) attached: '+pendingMedia.map(function(m){return m.src}).join(', ')+'. Copy them into assets/news/ to show them on the site.';
+});
+document.getElementById('n-form').addEventListener('submit',function(e){
+ e.preventDefault();var f=new FormData(e.target);
+ var item={date:f.get('date'),type:(f.get('type')||'').trim(),title:f.get('title').trim(),body:(f.get('body')||'').trim(),media:pendingMedia.slice()};
+ var idx=f.get('idx'); if(idx!==''){N[+idx]=item;}else{N.push(item);} renderN(); resetN(); say('News item saved in this browser.');
+});
+/* download in the chosen format */
+function download(){
+ var fmt=document.querySelector('input[name="fmt"]:checked').value;
+ if(fmt==='xlsx') return downloadXlsx();
+ downloadFile('testimonials.js','/* EDITABLE PARENT TESTIMONIALS. Only add quotes with written consent. */\nwindow.CORAL_TESTIMONIALS = '+JSON.stringify(T,null,2)+';\n');
+ downloadFile('news.js','/* EDITABLE NEWS & EVENTS. */\nwindow.CORAL_NEWS = '+JSON.stringify(N,null,2)+';\n');
+ say('Downloaded testimonials.js and news.js. Replace the matching files in the content/ folder.');
+}
+function downloadFile(name,txt){
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;a.click();
+}
+function downloadXlsx(){
+ if(typeof XLSX==='undefined'){say('The Excel library did not load. Check your internet connection, or choose the JavaScript option.');return;}
+ var wb=XLSX.utils.book_new();
+ var tRows=T.map(function(t){return {Quote:t.quote,Name:t.name,Programme:t.programme||''};});
+ var nRows=N.map(function(n){return {Date:n.date,Type:n.type,Title:n.title,Description:n.body||'',Media:(n.media||[]).map(function(m){return m.type+':'+m.src;}).join('; ')};});
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tRows.length?tRows:[{Quote:'',Name:'',Programme:''}]),'Testimonials');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(nRows.length?nRows:[{Date:'',Type:'',Title:'',Description:'',Media:''}]),'News');
+ XLSX.writeFile(wb,'coral-montessori-content.xlsx');
+ say('Downloaded coral-montessori-content.xlsx.');
+}
+function loadXlsx(file){
+ if(!file) return;
+ if(typeof XLSX==='undefined'){say('The Excel library did not load. Check your internet connection.');return;}
+ var r=new FileReader();
+ r.onload=function(e){
+  var wb=XLSX.read(e.target.result,{type:'array'});
+  var ts=wb.Sheets['Testimonials'], ns=wb.Sheets['News'];
+  if(ts){T=XLSX.utils.sheet_to_json(ts,{defval:'',raw:false}).filter(function(r){return r.Quote;}).map(function(r){return {quote:String(r.Quote),name:String(r.Name),programme:String(r.Programme||'')};});}
+  if(ns){N=XLSX.utils.sheet_to_json(ns,{defval:'',raw:false}).filter(function(r){return r.Title;}).map(function(r){
+    var media=String(r.Media||'').split(';').map(function(x){return x.trim();}).filter(Boolean).map(function(x){var p=x.split(':');return {type:p[0],src:p.slice(1).join(':')};});
+    return {date:String(r.Date),type:String(r.Type),title:String(r.Title),body:String(r.Description||''),media:media};});}
+  renderT();renderN();say('Loaded '+file.name+'. Review the lists, then download.');
+ };
+ r.readAsArrayBuffer(file);
+}
+renderT();renderN();
+</script>
+</body>
+</html>
