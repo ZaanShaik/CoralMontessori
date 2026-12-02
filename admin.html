@@ -4,169 +4,310 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Content admin (prototype) | Coral Montessori</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Admin | Coral Montessori</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
- .adm{max-width:960px;margin:0 auto;padding:32px 20px}
- .tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
- .tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+ .adm{max-width:980px;margin:0 auto;padding:36px 20px 60px}
+ .card{margin-top:16px}
+ .tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+ .tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
  .tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
  .panel{display:none}.panel.on{display:block}
  .f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem;margin-bottom:12px}
- .f input,.f textarea,.f select{font:inherit;font-weight:400;padding:10px;border:1px solid #D9CBCA;border-radius:10px}
+ .f input,.f textarea,.f select{font:inherit;font-weight:400;padding:10px;border:1px solid #D9CBCA;border-radius:10px;background:#fff}
  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  .item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
  .item small{color:var(--muted)}
- .warn{background:#FFF4E5;border:1px solid #F5C48A;border-radius:12px;padding:12px 16px;font-size:.9rem;margin-bottom:18px}
- .export{background:var(--soft);border-radius:14px;padding:18px;margin-top:20px}
- .export label{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}
- .btn.small{padding:.4rem .9rem;font-size:.82rem}
+ .acts{display:flex;gap:8px;flex-wrap:wrap}
+ .acts button{padding:6px 12px;border-radius:999px;border:1px solid var(--red);background:#fff;color:var(--red-dk);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+ .acts button:hover{background:var(--soft)}
+ .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+ .warn{background:#FFF4E5;border:1px solid #F5C48A;border-radius:12px;padding:14px 18px;font-size:.92rem;margin-top:16px}
+ #msg{margin-top:12px;font-weight:500;min-height:1.4em}
+ .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+ .thumbs img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+ button:disabled{opacity:.6;cursor:wait}
  @media (max-width:640px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="admin">
 <main class="adm">
- <p class="eyebrow">Content admin: prototype</p>
- <h1 style="font-size:2.2rem">Edit testimonials, news and events</h1>
- <div class="warn"><b>Prototype.</b> Changes are made in this browser and kept until you close the page. You can download them as Excel or JavaScript (see the bottom of each tab). Publishing them to the live website is not connected yet: a static website cannot save changes by itself, so this needs the backend. Until then, the downloaded file has to be placed on the website manually.</div>
- <div class="tabs">
-  <button class="on" data-tab="t" onclick="tab('t')">Parent testimonials</button>
-  <button data-tab="n" onclick="tab('n')">News &amp; events</button>
- </div>
+ <p class="eyebrow">Coral Montessori admin</p>
+ <h1 style="font-size:2.4rem">Website content</h1>
 
- <section class="panel on" id="p-t">
-  <div class="card">
-   <h3 id="t-title">Add a testimonial</h3>
-   <p class="note" style="margin-bottom:12px">Only add quotes the parent has agreed to in writing.</p>
-   <form id="t-form">
-    <label class="f">Quote<textarea name="quote" rows="3" required></textarea></label>
-    <div class="row">
-     <label class="f">Parent name or initials<input name="name" required></label>
-     <label class="f">Programme (optional, type it)<input name="programme" placeholder="e.g. Pre-KG"></label>
-    </div>
-    <label class="f" style="flex-direction:row;align-items:center;font-weight:500"><input type="checkbox" name="consent" required style="margin-right:8px"> Parent has given written consent to publish this quote</label>
-    <input type="hidden" name="idx" value="">
-    <div class="actions"><button class="btn" type="submit" id="t-save">Add testimonial</button><button class="btn ghost" type="button" onclick="resetT()">Clear</button></div>
-   </form>
-  </div>
-  <div class="card" style="margin-top:18px"><div id="t-list"></div></div>
+ <div id="gate" class="warn" style="display:none"></div>
+
+ <section id="login" class="card" style="display:none;max-width:440px">
+  <h3>Log in</h3>
+  <p class="note" style="margin:6px 0 14px">Use the email and password given to you by the site administrator.</p>
+  <form id="login-form">
+   <label class="f">Email<input type="email" name="email" autocomplete="username" required></label>
+   <label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label>
+   <button class="btn" type="submit">Log in</button>
+  </form>
+  <p class="note" id="login-msg" style="margin-top:10px"></p>
  </section>
 
- <section class="panel" id="p-n">
-  <div class="card">
-   <h3 id="n-title">Add a news item</h3>
-   <form id="n-form">
-    <div class="row">
-     <label class="f">Date<input type="date" name="date" required></label>
-     <label class="f">Type of event (type your own)<input name="type" placeholder="e.g. Green Day, Red Day, Annual Day" required></label>
-    </div>
-    <label class="f">Title<input name="title" required></label>
-    <label class="f">Description<textarea name="body" rows="3"></textarea></label>
-    <label class="f">Photos and videos<input type="file" name="files" accept="image/*,video/*" multiple id="n-files"></label>
-    <p class="note" id="n-files-note">To show a file on the site, copy it into <code>assets/news/</code> with the same file name.</p>
-    <input type="hidden" name="idx" value="">
-    <div class="actions"><button class="btn" type="submit">Add news item</button><button class="btn ghost" type="button" onclick="resetN()">Clear</button></div>
-   </form>
+ <section id="app" style="display:none">
+  <div class="topbar">
+   <span>Signed in as <b id="who"></b></span>
+   <button class="btn ghost small" id="logout" type="button">Log out</button>
   </div>
-  <div class="card" style="margin-top:18px"><div id="n-list"></div></div>
- </section>
+  <p id="msg"></p>
+  <div class="tabs">
+   <button class="on" data-tab="t" type="button">Testimonials</button>
+   <button data-tab="n" type="button">News &amp; events</button>
+   <button data-tab="p" type="button">Campus photos</button>
+   <button data-tab="b" type="button">Backup</button>
+  </div>
 
- <div class="export">
-  <h3>Download your changes</h3>
-  <label><input type="radio" name="fmt" value="xlsx" checked> Excel file (.xlsx): one workbook with a Testimonials sheet and a News sheet. You can edit it in Excel and load it back here.</label>
-  <label><input type="radio" name="fmt" value="js"> JavaScript files (.js): testimonials.js and news.js. These are the files the website reads.</label>
-  <div class="actions" style="margin-top:12px">
-   <button class="btn" onclick="download()">Download</button>
-   <label class="btn ghost small" style="cursor:pointer">Load an Excel file<input type="file" accept=".xlsx" hidden onchange="loadXlsx(this.files[0])"></label>
+  <div class="panel on" id="p-t">
+   <div class="card">
+    <h3 id="t-title">Add a testimonial</h3>
+    <p class="note" style="margin:6px 0 12px">Only add quotes the parent has agreed to in writing.</p>
+    <form id="t-form">
+     <input type="hidden" name="id">
+     <label class="f">Quote<textarea name="quote" rows="3" required></textarea></label>
+     <div class="row">
+      <label class="f">Parent name or initials<input name="name" required></label>
+      <label class="f">Programme (optional)<input name="programme" placeholder="e.g. Pre-KG"></label>
+     </div>
+     <label class="f" style="flex-direction:row;align-items:center;font-weight:500"><input type="checkbox" name="consent" required style="margin-right:8px"> Parent has given written consent to publish this quote</label>
+     <div class="acts"><button class="btn" type="submit">Save testimonial</button><button class="btn ghost small" type="button" data-reset="t">Clear</button></div>
+    </form>
+   </div>
+   <div class="card" id="t-list"></div>
   </div>
-  <p class="note" style="margin-top:10px" id="status"></p>
- </div>
+
+  <div class="panel" id="p-n">
+   <div class="card">
+    <h3 id="n-title">Add a news item</h3>
+    <form id="n-form">
+     <input type="hidden" name="id">
+     <input type="hidden" name="existing" value="[]">
+     <div class="row">
+      <label class="f">Date<input type="date" name="date" required></label>
+      <label class="f">Type of event (type your own)<input name="type" placeholder="e.g. Green Day, Red Day, Annual Day" required></label>
+     </div>
+     <label class="f">Title<input name="title" required></label>
+     <label class="f">Description<textarea name="body" rows="3"></textarea></label>
+     <label class="f">Photos and videos<input type="file" name="files" accept="image/*,video/*" multiple></label>
+     <div class="acts"><button class="btn" type="submit">Save news item</button><button class="btn ghost small" type="button" data-reset="n">Clear</button></div>
+    </form>
+   </div>
+   <div class="card" id="n-list"></div>
+  </div>
+
+  <div class="panel" id="p-p">
+   <div class="card">
+    <h3>Add campus photos</h3>
+    <p class="note" style="margin:6px 0 12px">Choose one or more photos. Photos under about 1 MB each load fastest on the site. They appear on the Campus page.</p>
+    <form id="p-form">
+     <label class="f">Photos<input type="file" name="files" accept="image/*" multiple required></label>
+     <label class="f">Caption (applies to all photos in this upload, optional)<input name="caption" placeholder="e.g. Kreedo Learning Lab"></label>
+     <div class="acts"><button class="btn" type="submit">Upload photos</button></div>
+    </form>
+   </div>
+   <div class="card" id="p-list"></div>
+  </div>
+
+  <div class="panel" id="p-b">
+   <div class="card">
+    <h3>Download a backup</h3>
+    <p class="note" style="margin:6px 0 12px">Downloads all testimonials, news items and photo links as one Excel file. Keep it somewhere safe.</p>
+    <div class="acts"><button class="btn" type="button" id="backup">Download Excel backup</button></div>
+   </div>
+  </div>
+ </section>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/backend.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="content/testimonials.js"></script>
-<script src="content/news.js"></script>
 <script>
-var T=(window.CORAL_TESTIMONIALS||[]).slice(), N=(window.CORAL_NEWS||[]).slice(), pendingMedia=[];
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function say(m){document.getElementById('status').textContent=m;}
-function tab(k){
- document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===k)});
- document.getElementById('p-t').classList.toggle('on',k==='t');
- document.getElementById('p-n').classList.toggle('on',k==='n');
+var db = window.coralDB;
+var state = { t: [], n: [], p: [] };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function say(text, ok){ var el = $("msg"); el.textContent = text; el.style.color = ok ? "#1f7a3a" : "#b81f1f"; }
+function busy(btn, on){ if (btn) { btn.disabled = on; } }
+function safeName(n){ return String(n).replace(/[^a-zA-Z0-9._-]/g, "_"); }
+function pathFromUrl(url){ var p = String(url || "").split("/object/public/media/"); return p.length > 1 ? decodeURIComponent(p[1].split("?")[0]) : null; }
+async function removeFiles(urls){
+  var paths = urls.map(pathFromUrl).filter(Boolean);
+  if (paths.length) await db.storage.from("media").remove(paths);
 }
+
+/* ---------- login ---------- */
+function showLogin(){ $("login").style.display = "block"; $("app").style.display = "none"; }
+function showApp(email){ $("login").style.display = "none"; $("app").style.display = "block"; $("who").textContent = email; loadAll(); }
+async function init(){
+  if (!db) {
+    $("gate").style.display = "block";
+    $("gate").innerHTML = "<b>The backend is not connected yet.</b> Open js/config.js and paste in the two values from Supabase (see SETUP.md). Until then, this page cannot save anything.";
+    return;
+  }
+  var s = await db.auth.getSession();
+  if (s.data.session) showApp(s.data.session.user.email); else showLogin();
+  db.auth.onAuthStateChange(function(_ev, session){ if (session) showApp(session.user.email); else showLogin(); });
+}
+$("login-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var f = new FormData(e.target);
+  $("login-msg").textContent = "Logging in...";
+  var r = await db.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
+  $("login-msg").textContent = r.error ? "Login failed: " + r.error.message : "";
+});
+$("logout").addEventListener("click", function(){ db.auth.signOut(); });
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    ["t","n","p","b"].forEach(function(k){ $("p-" + k).classList.toggle("on", k === b.dataset.tab); });
+  });
+});
+
+/* ---------- load ---------- */
+async function loadAll(){
+  var a = await db.from("testimonials").select("*").order("created_at", { ascending: false });
+  var b = await db.from("news").select("*").order("event_date", { ascending: false });
+  var c = await db.from("photos").select("*").order("created_at", { ascending: false });
+  var err = a.error || b.error || c.error;
+  if (err) { say("Could not load content: " + err.message, false); return; }
+  state = { t: a.data, n: b.data, p: c.data };
+  renderT(); renderN(); renderP();
+}
+
+/* ---------- testimonials ---------- */
 function renderT(){
- document.getElementById('t-list').innerHTML = T.length ? T.map(function(t,i){
-  return '<div class="item"><div><b>&ldquo;'+esc(t.quote)+'&rdquo;</b><br><small>'+esc(t.name)+(t.programme?' · '+esc(t.programme):'')+'</small></div>'
-  +'<div style="display:flex;gap:8px"><button class="btn small ghost" onclick="editT('+i+')">Edit</button><button class="btn small ghost" onclick="delT('+i+')">Delete</button></div></div>';
- }).join('') : '<p class="note">No testimonials yet. The site shows placeholders until you add some.</p>';
+  $("t-list").innerHTML = state.t.length ? state.t.map(function(r){
+    return '<div class="item"><div><b>&ldquo;'+esc(r.quote)+'&rdquo;</b><br><small>'+esc(r.name)+(r.programme ? " · " + esc(r.programme) : "")+'</small></div>'
+      + '<div class="acts"><button data-edit-t="'+r.id+'" type="button">Edit</button><button data-del-t="'+r.id+'" type="button">Delete</button></div></div>';
+  }).join("") : '<p class="note">No testimonials yet. The site shows placeholders until you add some.</p>';
 }
-function resetT(){var f=document.getElementById('t-form');f.reset();f.idx.value='';document.getElementById('t-title').textContent='Add a testimonial';document.getElementById('t-save').textContent='Add testimonial';}
-function editT(i){var t=T[i],f=document.getElementById('t-form');f.quote.value=t.quote;f.name.value=t.name;f.programme.value=t.programme||'';f.consent.checked=true;f.idx.value=i;document.getElementById('t-title').textContent='Edit testimonial';document.getElementById('t-save').textContent='Save changes';window.scrollTo(0,0);}
-function delT(i){if(confirm('Delete this testimonial?')){T.splice(i,1);renderT();resetT();}}
-document.getElementById('t-form').addEventListener('submit',function(e){
- e.preventDefault();var f=new FormData(e.target);
- var item={quote:f.get('quote').trim(),name:f.get('name').trim(),programme:(f.get('programme')||'').trim()};
- var idx=f.get('idx'); if(idx!==''){T[+idx]=item;}else{T.push(item);} renderT(); resetT(); say('Testimonial saved in this browser.');
+function resetT(){ var f = $("t-form"); f.reset(); f.id.value = ""; $("t-title").textContent = "Add a testimonial"; }
+$("t-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn = e.target.querySelector("button[type=submit]"); busy(btn, true);
+  var f = new FormData(e.target), id = f.get("id");
+  var row = { quote: f.get("quote").trim(), name: f.get("name").trim(), programme: (f.get("programme") || "").trim() };
+  var r = id ? await db.from("testimonials").update(row).eq("id", id) : await db.from("testimonials").insert(row);
+  busy(btn, false);
+  if (r.error) return say("Save failed: " + r.error.message, false);
+  resetT(); say("Testimonial saved. The site will show it shortly.", true); loadAll();
 });
+document.addEventListener("click", async function(e){
+  var t = e.target;
+  if (t.dataset.editT) {
+    var r = state.t.find(function(x){ return x.id === t.dataset.editT; });
+    var f = $("t-form"); f.id.value = r.id; f.quote.value = r.quote; f.name.value = r.name; f.programme.value = r.programme || ""; f.consent.checked = true;
+    $("t-title").textContent = "Edit testimonial"; window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.dataset.delT) {
+    if (!confirm("Delete this testimonial?")) return;
+    var d = await db.from("testimonials").delete().eq("id", t.dataset.delT);
+    if (d.error) say("Delete failed: " + d.error.message, false); else { say("Testimonial deleted.", true); loadAll(); }
+  }
+  if (t.dataset.reset === "t") resetT();
+  if (t.dataset.reset === "n") resetN();
+  if (t.dataset.editN) editN(t.dataset.editN);
+  if (t.dataset.delN) delN(t.dataset.delN);
+  if (t.dataset.delP) delP(t.dataset.delP);
+  if (t.dataset.capP) capP(t.dataset.capP);
+});
+
+/* ---------- news ---------- */
 function renderN(){
- var sorted=N.map(function(n,i){return {n:n,i:i}}).sort(function(a,b){return a.n.date<b.n.date?1:-1});
- document.getElementById('n-list').innerHTML = N.length ? sorted.map(function(o){var n=o.n,i=o.i;
-  return '<div class="item"><div><span class="tagpill">'+esc(n.type)+'</span> <b>'+esc(n.title)+'</b><br><small>'+esc(n.date)+' · '+((n.media||[]).length)+' media file(s)</small></div>'
-  +'<div style="display:flex;gap:8px"><button class="btn small ghost" onclick="editN('+i+')">Edit</button><button class="btn small ghost" onclick="delN('+i+')">Delete</button></div></div>';
- }).join('') : '<p class="note">No news items yet.</p>';
+  $("n-list").innerHTML = state.n.length ? state.n.map(function(r){
+    var count = (r.media || []).length;
+    return '<div class="item"><div><span class="tagpill">'+esc(r.type)+'</span> <b>'+esc(r.title)+'</b><br><small>'+esc(r.event_date)+' · '+count+' photo or video file(s)</small></div>'
+      + '<div class="acts"><button data-edit-n="'+r.id+'" type="button">Edit</button><button data-del-n="'+r.id+'" type="button">Delete</button></div></div>';
+  }).join("") : '<p class="note">No news items yet.</p>';
 }
-function resetN(){var f=document.getElementById('n-form');f.reset();f.idx.value='';pendingMedia=[];document.getElementById('n-files-note').textContent='To show a file on the site, copy it into assets/news/ with the same file name.';document.getElementById('n-title').textContent='Add a news item';}
-function editN(i){var n=N[i],f=document.getElementById('n-form');f.date.value=n.date;f.type.value=n.type;f.title.value=n.title;f.body.value=n.body||'';f.idx.value=i;pendingMedia=(n.media||[]).slice();document.getElementById('n-title').textContent='Edit news item';window.scrollTo(0,0);}
-function delN(i){if(confirm('Delete this item?')){N.splice(i,1);renderN();resetN();}}
-document.getElementById('n-files').addEventListener('change',function(e){
- pendingMedia=Array.prototype.map.call(e.target.files,function(file){
-  return {type:file.type.indexOf('video')===0?'video':'image',src:'assets/news/'+file.name,alt:file.name};
- });
- document.getElementById('n-files-note').textContent=pendingMedia.length+' file(s) attached: '+pendingMedia.map(function(m){return m.src}).join(', ')+'. Copy them into assets/news/ to show them on the site.';
+function resetN(){ var f = $("n-form"); f.reset(); f.id.value = ""; f.existing.value = "[]"; $("n-title").textContent = "Add a news item"; }
+function editN(id){
+  var r = state.n.find(function(x){ return x.id === id; });
+  var f = $("n-form"); f.id.value = r.id; f.date.value = r.event_date; f.type.value = r.type; f.title.value = r.title; f.body.value = r.body || ""; f.existing.value = JSON.stringify(r.media || []);
+  $("n-title").textContent = "Edit news item"; window.scrollTo({ top: 0, behavior: "smooth" });
+}
+async function delN(id){
+  if (!confirm("Delete this news item and its photos and videos?")) return;
+  var r = state.n.find(function(x){ return x.id === id; });
+  await removeFiles((r.media || []).map(function(m){ return m.src; }));
+  var d = await db.from("news").delete().eq("id", id);
+  if (d.error) say("Delete failed: " + d.error.message, false); else { say("News item deleted.", true); loadAll(); }
+}
+$("n-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn = e.target.querySelector("button[type=submit]"); busy(btn, true);
+  var f = new FormData(e.target), id = f.get("id");
+  var media = JSON.parse(f.get("existing") || "[]");
+  var files = e.target.files.files;
+  for (var i = 0; i < files.length; i++) {
+    say("Uploading " + files[i].name + "...", true);
+    var path = "news/" + Date.now() + "-" + safeName(files[i].name);
+    var up = await db.storage.from("media").upload(path, files[i]);
+    if (up.error) { busy(btn, false); return say("Upload failed: " + up.error.message, false); }
+    media.push({ type: files[i].type.indexOf("video") === 0 ? "video" : "image", src: db.storage.from("media").getPublicUrl(path).data.publicUrl, alt: files[i].name });
+  }
+  var row = { event_date: f.get("date"), type: (f.get("type") || "").trim(), title: f.get("title").trim(), body: (f.get("body") || "").trim(), media: media };
+  var r = id ? await db.from("news").update(row).eq("id", id) : await db.from("news").insert(row);
+  busy(btn, false);
+  if (r.error) return say("Save failed: " + r.error.message, false);
+  resetN(); say("News item saved.", true); loadAll();
 });
-document.getElementById('n-form').addEventListener('submit',function(e){
- e.preventDefault();var f=new FormData(e.target);
- var item={date:f.get('date'),type:(f.get('type')||'').trim(),title:f.get('title').trim(),body:(f.get('body')||'').trim(),media:pendingMedia.slice()};
- var idx=f.get('idx'); if(idx!==''){N[+idx]=item;}else{N.push(item);} renderN(); resetN(); say('News item saved in this browser.');
+
+/* ---------- campus photos ---------- */
+function renderP(){
+  $("p-list").innerHTML = state.p.length ? '<div class="thumbs">' + state.p.map(function(p){
+    return '<div style="width:150px"><img src="'+esc(p.url)+'" alt="" style="width:150px;height:110px;object-fit:cover;border-radius:10px;display:block"><small class="note">'+esc(p.caption || "No caption")+'</small><div class="acts" style="margin-top:6px"><button data-cap-p="'+p.id+'" type="button">Caption</button><button data-del-p="'+p.id+'" type="button">Delete</button></div></div>';
+  }).join("") + '</div>' : '<p class="note">No campus photos yet. The Campus page shows a placeholder until you add some.</p>';
+}
+async function capP(id){
+  var p = state.p.find(function(x){ return x.id === id; });
+  var c = prompt("Caption for this photo:", p.caption || ""); if (c === null) return;
+  var r = await db.from("photos").update({ caption: c.trim() }).eq("id", id);
+  if (r.error) say("Save failed: " + r.error.message, false); else { say("Caption saved.", true); loadAll(); }
+}
+async function delP(id){
+  if (!confirm("Delete this photo from the website?")) return;
+  var p = state.p.find(function(x){ return x.id === id; });
+  await removeFiles([p.url]);
+  var d = await db.from("photos").delete().eq("id", id);
+  if (d.error) say("Delete failed: " + d.error.message, false); else { say("Photo deleted.", true); loadAll(); }
+}
+$("p-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn = e.target.querySelector("button[type=submit]"); busy(btn, true);
+  var f = new FormData(e.target), files = e.target.files.files, rows = [];
+  for (var i = 0; i < files.length; i++) {
+    say("Uploading " + files[i].name + "...", true);
+    var path = "campus/" + Date.now() + "-" + safeName(files[i].name);
+    var up = await db.storage.from("media").upload(path, files[i]);
+    if (up.error) { busy(btn, false); return say("Upload failed: " + up.error.message, false); }
+    rows.push({ url: db.storage.from("media").getPublicUrl(path).data.publicUrl, caption: (f.get("caption") || "").trim(), category: "campus" });
+  }
+  var r = await db.from("photos").insert(rows);
+  busy(btn, false);
+  if (r.error) return say("Save failed: " + r.error.message, false);
+  e.target.reset(); say(rows.length + " photo(s) added to the Campus page.", true); loadAll();
 });
-/* download in the chosen format */
-function download(){
- var fmt=document.querySelector('input[name="fmt"]:checked').value;
- if(fmt==='xlsx') return downloadXlsx();
- downloadFile('testimonials.js','/* EDITABLE PARENT TESTIMONIALS. Only add quotes with written consent. */\nwindow.CORAL_TESTIMONIALS = '+JSON.stringify(T,null,2)+';\n');
- downloadFile('news.js','/* EDITABLE NEWS & EVENTS. */\nwindow.CORAL_NEWS = '+JSON.stringify(N,null,2)+';\n');
- say('Downloaded testimonials.js and news.js. Replace the matching files in the content/ folder.');
-}
-function downloadFile(name,txt){
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;a.click();
-}
-function downloadXlsx(){
- if(typeof XLSX==='undefined'){say('The Excel library did not load. Check your internet connection, or choose the JavaScript option.');return;}
- var wb=XLSX.utils.book_new();
- var tRows=T.map(function(t){return {Quote:t.quote,Name:t.name,Programme:t.programme||''};});
- var nRows=N.map(function(n){return {Date:n.date,Type:n.type,Title:n.title,Description:n.body||'',Media:(n.media||[]).map(function(m){return m.type+':'+m.src;}).join('; ')};});
- XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tRows.length?tRows:[{Quote:'',Name:'',Programme:''}]),'Testimonials');
- XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(nRows.length?nRows:[{Date:'',Type:'',Title:'',Description:'',Media:''}]),'News');
- XLSX.writeFile(wb,'coral-montessori-content.xlsx');
- say('Downloaded coral-montessori-content.xlsx.');
-}
-function loadXlsx(file){
- if(!file) return;
- if(typeof XLSX==='undefined'){say('The Excel library did not load. Check your internet connection.');return;}
- var r=new FileReader();
- r.onload=function(e){
-  var wb=XLSX.read(e.target.result,{type:'array'});
-  var ts=wb.Sheets['Testimonials'], ns=wb.Sheets['News'];
-  if(ts){T=XLSX.utils.sheet_to_json(ts,{defval:'',raw:false}).filter(function(r){return r.Quote;}).map(function(r){return {quote:String(r.Quote),name:String(r.Name),programme:String(r.Programme||'')};});}
-  if(ns){N=XLSX.utils.sheet_to_json(ns,{defval:'',raw:false}).filter(function(r){return r.Title;}).map(function(r){
-    var media=String(r.Media||'').split(';').map(function(x){return x.trim();}).filter(Boolean).map(function(x){var p=x.split(':');return {type:p[0],src:p.slice(1).join(':')};});
-    return {date:String(r.Date),type:String(r.Type),title:String(r.Title),body:String(r.Description||''),media:media};});}
-  renderT();renderN();say('Loaded '+file.name+'. Review the lists, then download.');
- };
- r.readAsArrayBuffer(file);
-}
-renderT();renderN();
+
+/* ---------- backup ---------- */
+$("backup").addEventListener("click", function(){
+  if (typeof XLSX === "undefined") return say("The Excel library did not load. Check your internet connection.", false);
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.t.map(function(r){ return { Quote: r.quote, Name: r.name, Programme: r.programme || "" }; })), "Testimonials");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.n.map(function(r){ return { Date: r.event_date, Type: r.type, Title: r.title, Description: r.body || "", Media: (r.media || []).map(function(m){ return m.src; }).join("; ") }; })), "News");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.p.map(function(r){ return { Photo: r.url, Caption: r.caption || "" }; })), "Campus photos");
+  XLSX.writeFile(wb, "coral-montessori-backup.xlsx");
+  say("Backup downloaded.", true);
+});
+
+init();
 </script>
 </body>
 </html>
