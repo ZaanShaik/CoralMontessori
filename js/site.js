@@ -43,12 +43,6 @@
   }
   function renderPhotos(list){
     var el = document.getElementById("campus-photos"); if (!el) return;
-    el.innerHTML = list.length ? list.map(function(p){
-      return '<figure class="card" style="padding:10px"><img loading="lazy" src="'+esc(p.src)+'" alt="'+esc(p.caption || "Coral Montessori campus")+'"><figcaption class="note" style="margin-top:8px">'+esc(p.caption)+'</figcaption></figure>';
-    }).join("") : '<div class="placeholder"><b>Campus photos coming soon</b><p class="note">Photos will be added soon.</p></div>';
-  }
-    function renderPhotos(list){
-    var el = document.getElementById("campus-photos"); if (!el) return;
     if (!list.length) {
       el.innerHTML = '<div class="placeholder"><b>Campus photos coming soon</b><p class="note">Photos will be added soon.</p></div>';
       return;
@@ -59,6 +53,13 @@
       console.error("Card swap script not loaded; campus photos not shown.");
     }
   }
+  function render(d){ renderTestimonials(d.testimonials); renderNews(d.news); renderPhotos(d.photos); }
+  document.addEventListener("DOMContentLoaded", async function(){
+    var db = window.coralDB;
+    if (db) {
+      try { render(await fromDB(db)); return; }
+      catch (e) { console.error("Backend load failed, using local files:", e); }
+    }
     render(fromFiles());
   });
 })();
