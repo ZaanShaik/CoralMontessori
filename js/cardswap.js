@@ -1,6 +1,7 @@
 /**
  * Card swap animation for the Campus page.
  * Vanilla JavaScript port of the CardSwap React component, using GSAP.
+ * Cards cycle automatically, and can also be swiped or tapped on touch screens.
  */
 (function () {
   function CardSwap(container, options) {
@@ -24,6 +25,10 @@
     var order = cards.map(function (_, i) { return i; });
     var tl = null;
     var timer = null;
+
+    // Stop the browser from using horizontal drags for scrolling, so swipes reach this script.
+    // Vertical drags still scroll the page.
+    container.style.touchAction = 'pan-y';
 
     function slot(i) {
       return {
@@ -76,14 +81,23 @@
       tl.call(function () { order = rest.concat([front]); });
     }
 
+    // Respect visitors who have asked for less motion (automatic cycling only).
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function start() {
       clearInterval(timer);
-      timer = setInterval(swap, o.delay);
+      if (!reduceMotion) timer = setInterval(swap, o.delay);
     }
 
-    // Respect visitors who have asked for less motion.
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) start();
+    // Used by swipes and taps: move to the next photo, then restart the timer
+    // so the automatic swap doesn't fire straight after.
+    function advance() {
+      if (tl && tl.isActive()) return;
+      swap();
+      start();
+    }
+
+    start();
 
     if (o.pauseOnHover) {
       container.addEventListener('mouseenter', function () {
@@ -92,9 +106,32 @@
       });
       container.addEventListener('mouseleave', function () {
         if (tl) tl.play();
-        if (!reduceMotion) start();
+        start();
       });
     }
+
+    // Swipe left or right, or tap a card, to move to the next photo.
+    var sx = 0, sy = 0, tracking = false;
+
+    container.addEventListener('pointerdown', function (e) {
+      sx = e.clientX;
+      sy = e.clientY;
+      tracking = true;
+    });
+
+    container.addEventListener('pointercancel', function () {
+      tracking = false;
+    });
+
+    container.addEventListener('pointerup', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var dx = e.clientX - sx;
+      var dy = e.clientY - sy;
+      var isSwipe = Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy);
+      var isTap = Math.abs(dx) < 10 && Math.abs(dy) < 10;
+      if (isSwipe || isTap) advance();
+    });
   }
 
   // Builds the cards from a list of photos and starts the animation.
