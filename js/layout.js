@@ -39,6 +39,6 @@ function toggleMenu(btn){
   var link = document.createElement('link');
   link.rel = 'icon';
   link.type = 'image/png';
-  link.href = 'assets/coral-logo-stacked-red.png';
+  link.href = 'assets/Coral_Logos_red-removebg-preview red.png';
   document.head.appendChild(link);
 })();
