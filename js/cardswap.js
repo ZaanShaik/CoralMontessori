@@ -8,7 +8,7 @@
     var o = Object.assign({
       cardDistance: 40,
       verticalDistance: 40,
-      delay: 4000,
+      delay: 3000,
       pauseOnHover: true,
       skewAmount: 4,
       easing: 'elastic'
@@ -164,6 +164,6 @@
     });
 
     stage.appendChild(inner);
-    new CardSwap(inner, { delay: 4000, cardDistance: 40, verticalDistance: 40, skewAmount: 4 });
+    new CardSwap(inner, { delay: 3000, cardDistance: 40, verticalDistance: 40, skewAmount: 4 });
   };
 })();
