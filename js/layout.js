@@ -35,3 +35,10 @@ function toggleMenu(btn){
   var open = nav.classList.toggle("open");
   btn.setAttribute("aria-expanded", open);
 }
+(function () {
+  var link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/png';
+  link.href = 'assets/coral-logo-stacked-red.png';
+  document.head.appendChild(link);
+})();
