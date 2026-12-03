@@ -100,7 +100,7 @@
   // Builds the cards from a list of photos and starts the animation.
   // photos: [{ src: 'https://...', caption: 'Kreedo Learning Lab' }, ...]
   window.mountCampusSwap = function (photos) {
-    var stage = document.getElementById('campus-swap');
+    var stage = document.getElementById('campus-photos');
     if (!stage || !photos || photos.length === 0) return;
 
     stage.innerHTML = '';
