@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Open `index.html` in a browser. For the news page, `content/news.js` is loaded directly, so no server is needed.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZaanShaik/CoralMontessori.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ZaanShaik/CoralMontessori/issues"
+  },
+  "homepage": "https://github.com/ZaanShaik/CoralMontessori#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
