@@ -5,7 +5,7 @@
  * Mark the section with data-scroll-frames and include a <canvas> inside.
  */
 (function () {
-  var FRAME_COUNT = 105;             // number of frames in /frames
+  var FRAME_COUNT = 240;             // number of frames in /frames
   var FRAME_PATH = 'frames/frame-';  // folder and filename prefix
   var PAD = 3;                       // frame-001.jpg has 3 digits
   var PARALLEL = 4;                  // frames downloaded at the same time
