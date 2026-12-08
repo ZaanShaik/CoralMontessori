@@ -1,6 +1,6 @@
 /* Panel transparency: higher = more solid, lower = more of the drone shows through.
    Try .75 for a clearer background, or .95 for solid panels. */
-:root { --panel-alpha: .88; }
+:root { --panel-alpha: .75; }
 
 html { background: var(--paper); }
 
