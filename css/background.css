@@ -1,4 +1,5 @@
-/* Panel transparency: higher = more solid, lower = more of the drone shows through. */
+/* Panel transparency: higher = more solid, lower = more of the drone shows through.
+   Try .75 for a clearer background, or .95 for solid panels. */
 :root { --panel-alpha: .88; }
 
 html { background: var(--paper); }
@@ -14,3 +15,6 @@ body[data-page="home"] .hero {
 }
 body[data-page="home"] section.alt { background: rgba(255,255,255,var(--panel-alpha)); }
 body[data-page="home"] section.dark { background: rgba(42,42,42,var(--panel-alpha)); }
+
+/* Parent voices: a light grey panel so it stands apart from the white "Why parents choose us" panel. */
+body[data-page="home"] section.alt.voices { background: rgba(236,236,236,var(--panel-alpha)); }
