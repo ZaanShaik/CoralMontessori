@@ -1,0 +1,34 @@
+/* Scroll-linked drone sequence. */
+.scroll-frames {
+  position: relative;
+  height: 300vh;              /* the scrollable length: more height = slower playback */
+  padding: 0;                 /* override the site's default section padding */
+  background: var(--ink);
+}
+.scroll-frames-sticky {
+  position: sticky;
+  top: var(--header-h, 104px); /* sits below the sticky header */
+  height: calc(100vh - var(--header-h, 104px));
+  width: 100%;
+  overflow: hidden;
+}
+.scroll-frames canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scroll-frames-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  text-align: center;
+  color: #fff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .scroll-frames-sticky { top: 84px; height: calc(100vh - 84px); }
+}
