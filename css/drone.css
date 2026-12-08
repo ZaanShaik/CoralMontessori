@@ -30,5 +30,5 @@
   pointer-events: none;
 }
 @media (max-width: 640px) {
-  .scroll-frames-sticky { top: 100px; height: calc(200vh - 100px); }
+  .scroll-frames-sticky { top: 84px; height: calc(100vh - 84px); }
 }
