@@ -1,6 +1,7 @@
 /**
  * Home page background: a scroll-linked drone sequence that runs behind the whole page.
  * The frame shown depends on how far down the page the visitor has scrolled.
+ * Phones load every 4th frame (lighter on data); desktop loads all frames.
  */
 (function () {
   if (document.body.dataset.page !== 'home') return;
@@ -9,8 +10,9 @@
   var FRAME_PATH = 'frames/frame-';
   var PAD = 3;
   var PARALLEL = 4;
-  // Phones and reduced-motion visitors get one still image (the final frame), to save data and memory.
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 700;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.innerWidth < 700;
+  var STEP = mobile ? 4 : 1;         // phones: load every 4th frame so scrolling still moves
 
   var canvas = document.createElement('canvas');
   canvas.id = 'bg-frames';
@@ -30,6 +32,7 @@
     return Math.round(p * (FRAME_COUNT - 1));
   }
 
+  // Draws the wanted frame, or the nearest loaded frame before it.
   function draw(index) {
     var img = null;
     for (var k = index; k >= 0; k--) { if (frames[k]) { img = frames[k]; break; } }
@@ -72,11 +75,20 @@
     });
   }
 
+  // Which frame numbers to load: every frame on desktop, every 4th on phones (always including the last).
+  function framesToLoad() {
+    var list = [];
+    for (var i = 0; i < FRAME_COUNT; i += STEP) list.push(i);
+    if (list[list.length - 1] !== FRAME_COUNT - 1) list.push(FRAME_COUNT - 1);
+    return list;
+  }
+
   function loadAll() {
+    var list = framesToLoad();
     var next = 0;
     function worker() {
-      if (next >= FRAME_COUNT) return Promise.resolve();
-      var i = next++;
+      if (next >= list.length) return Promise.resolve();
+      var i = list[next++];
       return loadFrame(i).then(worker);
     }
     var ws = [];
@@ -87,7 +99,8 @@
   size();
   window.addEventListener('resize', size);
 
-  if (still) {
+  if (reduceMotion) {
+    // Visitors who ask for less motion get one still image, the final frame.
     loadFrame(FRAME_COUNT - 1).then(function () { draw(FRAME_COUNT - 1); });
     return;
   }
