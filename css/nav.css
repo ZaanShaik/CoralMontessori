@@ -1,0 +1,49 @@
+/* Pill navigation for the header. Adapted from the PillNav design, in plain CSS. */
+nav.main ul {
+  display: flex; align-items: center; gap: 6px; padding: 6px;
+  border-radius: 999px; background: var(--ink);
+}
+nav.main li { list-style: none; animation: navIn .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes navIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+
+nav.main a.pill {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-width: 118px; padding: 0 20px; border-radius: 999px;
+  background: #fff; color: var(--ink); text-decoration: none;
+  font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+}
+/* The rising circle: centred on the bottom edge of the pill, grows to cover it on hover. */
+nav.main a.pill .circle {
+  position: absolute; left: 50%; top: 100%;
+  width: 152px; height: 152px; margin: -76px 0 0 -76px; border-radius: 50%;
+  background: var(--red); transform: scale(0);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  z-index: -1; pointer-events: none;
+}
+/* Label slides up and the white copy takes its place. */
+nav.main .label-stack { position: relative; display: block; height: 1.3em; overflow: hidden; }
+nav.main .label, nav.main .label-hover {
+  display: block; line-height: 1.3em; text-align: center; white-space: nowrap;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+nav.main .label-hover { position: absolute; left: 0; top: 100%; width: 100%; color: #fff; }
+
+nav.main a.pill:hover, nav.main a.pill:focus-visible { color: #fff; }
+nav.main a.pill:hover .circle, nav.main a.pill:focus-visible .circle { transform: scale(1); }
+nav.main a.pill:hover .label, nav.main a.pill:hover .label-hover,
+nav.main a.pill:focus-visible .label, nav.main a.pill:focus-visible .label-hover { transform: translateY(-100%); }
+nav.main a.pill[aria-current="page"] { background: var(--red); color: #fff; }
+
+/* Logo spins once when hovered. */
+.brand:hover img { animation: logoSpin .9s cubic-bezier(.2,.7,.2,1); }
+@keyframes logoSpin { to { transform: rotate(360deg); } }
+
+/* Phones: stacked menu, no hover circle. */
+@media (max-width: 900px) {
+  nav.main ul { flex-direction: column; align-items: stretch; border-radius: 20px; }
+  nav.main a.pill { height: auto; min-width: 0; padding: 12px 18px; justify-content: flex-start; }
+  nav.main a.pill .circle, nav.main .label-hover { display: none; }
+  nav.main a.pill:hover { color: var(--ink); }
+  nav.main a.pill:hover .label { transform: none; }
+}
