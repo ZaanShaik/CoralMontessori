@@ -11,8 +11,12 @@
     ["news.html","News & Events","news"],
     ["contact.html","Contact","contact"]
   ];
-  var items = nav.map(function(n){
-    return '<li><a href="'+n[0]+'"'+(n[2]===page?' aria-current="page"':'')+'>'+n[1]+'</a></li>';
+  var items = nav.map(function(n, i){
+    return '<li style="animation-delay:'+(0.2 + i*0.06).toFixed(2)+'s">'
+      + '<a class="pill" href="'+n[0]+'"'+(n[2]===page?' aria-current="page"':'')+'>'
+      + '<span class="circle" aria-hidden="true"></span>'
+      + '<span class="label-stack"><span class="label">'+n[1]+'</span><span class="label-hover" aria-hidden="true">'+n[1]+'</span></span>'
+      + '</a></li>';
   }).join("");
   var header = '<header class="site"><div class="wrap bar">'
     + '<a class="brand" href="index.html" aria-label="Coral Montessori home"><img src="assets/coral-logo-horizontal-red.png" alt="Coral Montessori: Learn. Grow. Succeed."></a>'
@@ -29,6 +33,14 @@
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
   var f = document.getElementById("site-footer"); if (f) f.outerHTML = footer;
   document.body.insertAdjacentHTML("beforeend", wa);
+
+  // Styles for the pill navigation and the home page background.
+  ["css/nav.css", "css/background.css"].forEach(function(href){
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    document.head.appendChild(l);
+  });
 })();
 function toggleMenu(btn){
   var nav = document.getElementById("nav");
