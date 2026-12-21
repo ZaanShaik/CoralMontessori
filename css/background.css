@@ -1,13 +1,13 @@
 /* Panel transparency: higher = more solid, lower = more of the drone shows through.
    Try .75 for a clearer background, or .95 for solid panels. */
-:root { --panel-alpha: .75; }
+:root { --panel-alpha: .5; }
 
 html { background: var(--paper); }
 
-/* Home page only: the drone sequence runs behind the page. */
-#bg-frames {
+/* Home page only: the drone video runs behind the page. */
+#bg-video {
   position: fixed; left: 0; top: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none; display: block;
+  z-index: -1; pointer-events: none; display: block; object-fit: cover; background: var(--paper);
 }
 body[data-page="home"] { background: transparent; }
 body[data-page="home"] .hero {
