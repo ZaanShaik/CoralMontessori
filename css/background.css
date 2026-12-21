@@ -15,3 +15,25 @@ body[data-page="home"] .hero {
 }
 body[data-page="home"] section.alt { background: rgba(255,240,230,var(--panel-alpha)); }
 body[data-page="home"] section.dark { background: rgba(42,42,42,var(--panel-alpha)); }
+
+/* Inner pages: a soft-focus collage of school photos sits behind the page; panels use --panel-alpha like the home page. */
+body[data-page="about"],
+body[data-page="curriculum"],
+body[data-page="programmes"],
+body[data-page="campus"],
+body[data-page="admissions"] { background: transparent; }
+body[data-page="about"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../assets/bg/bg-about.jpg) center / cover no-repeat; }
+body[data-page="curriculum"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../assets/bg/bg-curriculum.jpg) center / cover no-repeat; }
+body[data-page="programmes"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../assets/bg/bg-programmes.jpg) center / cover no-repeat; }
+body[data-page="campus"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../assets/bg/bg-campus.jpg) center / cover no-repeat; }
+body[data-page="admissions"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(../assets/bg/bg-admissions.jpg) center / cover no-repeat; }
+body[data-page="about"] main > section,
+body[data-page="curriculum"] main > section,
+body[data-page="programmes"] main > section,
+body[data-page="campus"] main > section,
+body[data-page="admissions"] main > section { background: rgba(255,240,230,var(--panel-alpha)); }
+body[data-page="about"] main > section.dark,
+body[data-page="curriculum"] main > section.dark,
+body[data-page="programmes"] main > section.dark,
+body[data-page="campus"] main > section.dark,
+body[data-page="admissions"] main > section.dark { background: rgba(42,42,42,var(--panel-alpha)); }
