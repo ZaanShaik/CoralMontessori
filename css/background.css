@@ -11,10 +11,7 @@ html { background: var(--paper); }
 }
 body[data-page="home"] { background: transparent; }
 body[data-page="home"] .hero {
-  background: linear-gradient(180deg, rgba(251,248,246,var(--panel-alpha)), rgba(251,248,246,var(--panel-alpha)));
+  background: linear-gradient(180deg, rgba(255,240,230,var(--panel-alpha)), rgba(255,240,230,var(--panel-alpha)));
 }
-body[data-page="home"] section.alt { background: rgba(255,255,255,var(--panel-alpha)); }
+body[data-page="home"] section.alt { background: rgba(255,240,230,var(--panel-alpha)); }
 body[data-page="home"] section.dark { background: rgba(42,42,42,var(--panel-alpha)); }
-
-/* Parent voices: a light grey panel so it stands apart from the white "Why parents choose us" panel. */
-body[data-page="home"] section.alt.voices { background: rgba(236,236,236,var(--panel-alpha)); }

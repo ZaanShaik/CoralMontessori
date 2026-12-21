@@ -36,10 +36,6 @@ nav.main a.pill:hover .label, nav.main a.pill:hover .label-hover,
 nav.main a.pill:focus-visible .label, nav.main a.pill:focus-visible .label-hover { transform: translateY(-100%); }
 nav.main a.pill[aria-current="page"] { background: var(--red); color: #fff; }
 
-/* Logo spins once when hovered. */
-.brand:hover img { animation: logoSpin .9s cubic-bezier(.2,.7,.2,1); }
-@keyframes logoSpin { to { transform: rotate(360deg); } }
-
 /* Desktop (wide screens): full pill menu on one line, no menu button, no header button. */
 @media (min-width: 1560px) {
   .menu-btn { display: none !important; }

@@ -2,9 +2,6 @@
   var el = document.getElementById("testimonials-list"); if (!el) return;
   var list = window.CORAL_TESTIMONIALS || [];
   if (!list.length) {
-    el.innerHTML = [1,2,3].map(function(n){
-      return '<div class="placeholder"><b>Parent testimonial '+n+'</b><p class="note">Placeholder. Real, consented parent quotes will appear here.</p></div>';
-    }).join("");
     return;
   }
   el.innerHTML = list.map(function(t){
