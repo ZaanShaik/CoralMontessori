@@ -11,18 +11,14 @@
     ["news.html","News & Events","news"],
     ["contact.html","Contact","contact"]
   ];
-  var items = nav.map(function(n, i){
-    return '<li style="animation-delay:'+(0.2 + i*0.06).toFixed(2)+'s">'
-      + '<a class="pill" href="'+n[0]+'"'+(n[2]===page?' aria-current="page"':'')+'>'
-      + '<span class="circle" aria-hidden="true"></span>'
-      + '<span class="label-stack"><span class="label">'+n[1]+'</span><span class="label-hover" aria-hidden="true">'+n[1]+'</span></span>'
-      + '</a></li>';
+  var items = nav.map(function(n){
+    return '<li><a href="'+n[0]+'"'+(n[2]===page?' aria-current="page"':'')+'>'+n[1]+'</a></li>';
   }).join("");
   var header = '<header class="site"><div class="wrap bar">'
     + '<a class="brand" href="index.html" aria-label="Coral Montessori home"><img src="assets/coral-logo-horizontal-red.png" alt="Coral Montessori: Learn. Grow. Succeed."></a>'
     + '<nav class="main" id="nav" aria-label="Main"><ul>'+items+'</ul></nav>'
     + '<div style="display:flex;gap:12px;align-items:center"><a class="btn-outline header-cta" href="contact.html#visit">Book a Visit</a>'
-    + '<button class="menu-btn" aria-label="Open menu" aria-controls="nav" aria-expanded="false" onclick="toggleMenu(this)">&#9776;</button></div>'
+    + '<button class="menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false" onclick="toggleMenu(this)"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
     + '</div></header>';
   var footer = '<footer class="site"><div class="wrap fgrid">'
     + '<div><img src="assets/coral-logo-stacked-red.png" alt="Coral Montessori logo"><p style="margin-top:12px">Montessori and early childhood education in Rajiv Nagar, Mysuru, for children aged 2 to 6.</p></div>'
@@ -34,7 +30,7 @@
   var f = document.getElementById("site-footer"); if (f) f.outerHTML = footer;
   document.body.insertAdjacentHTML("beforeend", wa);
 
-  // Styles for the pill navigation and the home page background.
+  // Styles for the navigation and the home page background.
   ["css/nav.css", "css/background.css"].forEach(function(href){
     var l = document.createElement("link");
     l.rel = "stylesheet";

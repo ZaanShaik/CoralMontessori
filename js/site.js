@@ -22,10 +22,9 @@
   }
   function renderTestimonials(list){
     var el = document.getElementById("testimonials-list"); if (!el) return;
-    if (!list.length) {
-      el.innerHTML = [1,2,3].map(function(n){ return '<div class="placeholder"><b>Parent testimonial '+n+'</b><p class="note">Real, consented parent quotes will appear here.</p></div>'; }).join("");
-      return;
-    }
+    var sec = document.getElementById("parent-voices");
+    if (sec) sec.hidden = !list.length; // hidden until real, consented quotes exist
+    if (!list.length) return;
     el.innerHTML = list.map(function(t){
       return '<div class="card"><p class="quote">&ldquo;'+esc(t.quote)+'&rdquo;</p><p class="quote-by">'+esc(t.name)+(t.programme ? ' · parent of a '+esc(t.programme)+' student' : '')+'</p></div>';
     }).join("");
@@ -44,7 +43,7 @@
   function renderPhotos(list){
     var el = document.getElementById("campus-photos"); if (!el) return;
     if (!list.length) {
-      el.innerHTML = '<div class="placeholder"><b>Campus photos coming soon</b><p class="note">Photos will be added soon.</p></div>';
+      el.hidden = true; // no slot until real photos exist
       return;
     }
     if (window.mountCampusSwap) {

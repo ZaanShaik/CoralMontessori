@@ -1,60 +1,41 @@
-/* Pill navigation for the header. Adapted from the PillNav design, in plain CSS. */
-nav.main ul {
-  display: flex; align-items: center; gap: 4px; padding: 5px;
-  border-radius: 999px; background: var(--ink);
+/* Header navigation: quiet text links, a coral underline marks hover and the current page.
+   Wide enough (1100px+): links on one line. Narrower: a menu button opens a stacked list. */
+nav.main ul { list-style: none; display: flex; align-items: center; gap: 22px; }
+nav.main a {
+  position: relative; display: inline-block; padding: 6px 0;
+  color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; white-space: nowrap;
 }
-nav.main li { list-style: none; animation: navIn .6s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes navIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-
-nav.main a.pill {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 38px; min-width: 0; padding: 0 12px; border-radius: 999px;
-  background: #fff; color: var(--ink); text-decoration: none;
-  font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
-  white-space: nowrap;
+nav.main a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--red); border-radius: 1px; opacity: 0; transition: opacity .15s ease;
 }
-/* The rising circle: centred on the bottom edge of the pill, grows to cover it on hover. */
-nav.main a.pill .circle {
-  position: absolute; left: 50%; top: 100%;
-  width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
-  background: var(--red); transform: scale(0);
-  transition: transform .6s cubic-bezier(.2,.7,.2,1);
-  z-index: -1; pointer-events: none;
+nav.main a:hover::after, nav.main a:focus-visible::after, nav.main a[aria-current="page"]::after { opacity: 1; }
+
+.menu-btn {
+  display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+  background: none; border: 0; border-radius: 10px; color: var(--ink); cursor: pointer;
 }
-/* Label slides up and the white copy takes its place. */
-nav.main .label-stack { position: relative; display: block; height: 1.3em; overflow: hidden; }
-nav.main .label, nav.main .label-hover {
-  display: block; line-height: 1.3em; text-align: center; white-space: nowrap;
-  transition: transform .5s cubic-bezier(.2,.7,.2,1);
-}
-nav.main .label-hover { position: absolute; left: 0; top: 100%; width: 100%; color: #fff; }
+.menu-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+.menu-btn .icon-close { display: none; }
+.menu-btn[aria-expanded="true"] .icon-open { display: none; }
+.menu-btn[aria-expanded="true"] .icon-close { display: block; }
+.header-cta { display: none; }
 
-nav.main a.pill:hover, nav.main a.pill:focus-visible { color: #fff; }
-nav.main a.pill:hover .circle, nav.main a.pill:focus-visible .circle { transform: scale(1); }
-nav.main a.pill:hover .label, nav.main a.pill:hover .label-hover,
-nav.main a.pill:focus-visible .label, nav.main a.pill:focus-visible .label-hover { transform: translateY(-100%); }
-nav.main a.pill[aria-current="page"] { background: var(--red); color: #fff; }
-
-/* Logo spins once when hovered. */
-.brand:hover img { animation: logoSpin .9s cubic-bezier(.2,.7,.2,1); }
-@keyframes logoSpin { to { transform: rotate(360deg); } }
-
-/* Desktop (wide screens): full pill menu on one line, no menu button, no header button. */
-@media (min-width: 1560px) {
-  .menu-btn { display: none !important; }
-  .header-cta { display: none !important; }
+/* Laptops: a slightly smaller logo leaves room for all eight links. */
+@media (min-width: 1100px) and (max-width: 1399px) {
+  .brand img { height: 72px; }
+  nav.main ul { gap: 18px; }
+  nav.main a { font-size: .88rem; }
 }
 
-/* Narrower screens and phones: menu button opens a stacked menu. */
-@media (max-width: 1559px) {
-  .menu-btn { display: inline-flex !important; }
-  .header-cta { display: none !important; }
-  nav.main { display: none; position: absolute; top: 100%; left: 12px; right: 12px; z-index: 60; }
+@media (max-width: 1099px) {
+  .menu-btn { display: inline-flex; }
+  nav.main {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+    background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 16px;
+  }
   nav.main.open { display: block; }
-  nav.main ul { flex-direction: column; align-items: stretch; border-radius: 20px; }
-  nav.main a.pill { height: auto; min-width: 0; padding: 12px 18px; justify-content: flex-start; }
-  nav.main a.pill .circle, nav.main .label-hover { display: none; }
-  nav.main a.pill:hover { color: var(--ink); }
-  nav.main a.pill:hover .label { transform: none; }
+  nav.main ul { flex-direction: column; align-items: flex-start; gap: 0; }
+  nav.main a { padding: 12px 0; font-size: 1rem; }
+  nav.main a::after { bottom: 6px; }
 }
