@@ -79,10 +79,6 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,240,230,.97);ba
 .btn-outline{display:inline-block;white-space:nowrap;padding:.42rem 1rem;border-radius:999px;border:1.5px solid var(--red);color:var(--ink);background:transparent;text-decoration:none;font-weight:600;font-size:.84rem;transition:background-color .2s ease}
 .btn-outline:hover{background:rgba(255,49,49,.12)}
 .btn-outline:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-nav.main ul{list-style:none;display:flex;gap:20px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
-nav.main a{text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:500}
-nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink)}
-.menu-btn{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--ink)}
 footer.site{background:var(--paper);color:var(--ink);border-top:1px solid var(--line);padding:48px 0 26px;font-size:.92rem}
 footer.site h4{color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:1.15rem;margin-bottom:.4rem}
 footer.site a{color:var(--ink)}
@@ -90,22 +86,14 @@ footer.site a{color:var(--ink)}
 .fgrid img{height:110px;width:auto}
 .copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;color:#fff;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:.92rem}
-@media (max-width:1100px){nav.main ul{gap:14px}nav.main a{font-size:.84rem}}
 @media (max-width:900px){
  .hero-grid,.split,.fgrid{grid-template-columns:1fr}
  .grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}
- .menu-btn{display:block}
- .header-cta{display:none}
- nav.main{display:none;position:absolute;top:104px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:16px 20px}
- nav.main.open{display:block}
- nav.main ul{flex-direction:column;align-items:flex-start;gap:14px;white-space:normal}
- nav.main a{font-size:1rem}
 }
 @media (max-width:640px){
  section{padding:50px 0}
  .brand img{height:64px}
  .bar{height:84px}
- nav.main{top:84px}
  .grid2,.grid3,.grid4{grid-template-columns:1fr}
  form.enquiry{grid-template-columns:1fr}
  .wa{right:12px;bottom:12px;padding:10px 14px;font-size:.85rem}
