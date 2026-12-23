@@ -6,11 +6,8 @@ document.addEventListener("submit", function(e){
   var f = new FormData(form);
   var msg = "Campus visit request\n"
     + "Parent: " + f.get("parent") + "\n"
-    + "Child: " + f.get("child") + "\n"
-    + "Date of birth: " + (f.get("dob") || "not given") + "\n"
-    + "Programme: " + f.get("programme") + "\n"
-    + "Transport: " + f.get("transport") + "\n"
-    + "Preferred time: " + (f.get("when") || "flexible");
+    + "Phone: " + f.get("phone") + "\n"
+    + "Programme: " + f.get("programme");
   window.open("https://wa.me/919945090363?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 

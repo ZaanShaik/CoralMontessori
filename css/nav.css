@@ -1,5 +1,5 @@
 /* Header navigation: quiet text links, a coral underline marks hover and the current page.
-   Wide enough (1100px+): links on one line. Narrower: a menu button opens a stacked list. */
+   Wide enough (1240px+): links on one line. Narrower: a menu button opens a stacked list. */
 nav.main ul { list-style: none; display: flex; align-items: center; gap: 22px; }
 nav.main a {
   position: relative; display: inline-block; padding: 6px 0;
@@ -19,16 +19,18 @@ nav.main a:hover::after, nav.main a:focus-visible::after, nav.main a[aria-curren
 .menu-btn .icon-close { display: none; }
 .menu-btn[aria-expanded="true"] .icon-open { display: none; }
 .menu-btn[aria-expanded="true"] .icon-close { display: block; }
-.header-cta { display: none; }
+.bar-actions { display: flex; gap: 12px; align-items: center; }
+.menu-cta { display: none; }
 
-/* Laptops: a slightly smaller logo leaves room for all eight links. */
-@media (min-width: 1100px) and (max-width: 1399px) {
+/* One line: a slightly smaller logo and wider bar leave room for all eight links and the visit button. */
+@media (min-width: 1240px) {
+  header.site .bar { max-width: 1240px; }
   .brand img { height: 72px; }
   nav.main ul { gap: 18px; }
   nav.main a { font-size: .88rem; }
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1239px) {
   .menu-btn { display: inline-flex; }
   nav.main {
     display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
@@ -38,4 +40,12 @@ nav.main a:hover::after, nav.main a:focus-visible::after, nav.main a[aria-curren
   nav.main ul { flex-direction: column; align-items: flex-start; gap: 0; }
   nav.main a { padding: 12px 0; font-size: 1rem; }
   nav.main a::after { bottom: 6px; }
+}
+
+/* Phones: no room beside the logo, so the visit link moves into the menu. */
+@media (max-width: 640px) {
+  .header-cta { display: none; }
+  .menu-cta { display: block; }
+  .brand { flex: 1; min-width: 0; }
+  .brand img { height: auto; max-height: 64px; max-width: 100%; }
 }

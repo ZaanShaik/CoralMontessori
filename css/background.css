@@ -1,22 +1,10 @@
-/* Panel transparency: higher = more solid, lower = more of the drone shows through.
+/* Panel transparency: higher = more solid, lower = more of the page photo shows through.
    Try .75 for a clearer background, or .95 for solid panels. */
-:root { --panel-alpha: .5; }
+:root { --panel-alpha: .9; }
 
 html { background: var(--paper); }
 
-/* Home page only: the drone video runs behind the page. */
-#bg-video {
-  position: fixed; left: 0; top: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none; display: block; object-fit: cover; background: var(--paper);
-}
-body[data-page="home"] { background: transparent; }
-body[data-page="home"] .hero {
-  background: linear-gradient(180deg, rgba(255,240,230,var(--panel-alpha)), rgba(255,240,230,var(--panel-alpha)));
-}
-body[data-page="home"] section.alt { background: rgba(255,240,230,var(--panel-alpha)); }
-body[data-page="home"] section.dark { background: rgba(42,42,42,var(--panel-alpha)); }
-
-/* Inner pages: a soft-focus collage of school photos sits behind the page; panels use --panel-alpha like the home page. */
+/* Inner pages: a soft-focus collage of school photos sits behind the page; panels use --panel-alpha. The home page is plain peach. */
 body[data-page="about"],
 body[data-page="curriculum"],
 body[data-page="programmes"],

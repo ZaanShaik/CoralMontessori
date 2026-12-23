@@ -1,9 +1,12 @@
 /* Brand: Coral Red #FF3131 (logos and large headings only), Dark Grey #2B2B2B (all body and small text), Warm Peach #FFF0E6 (every background). */
 :root{--red:#FF3131;--red-dk:#D91E1E;--ink:#2B2B2B;--muted:#2B2B2B;--paper:#FFF0E6;--soft:#FFF0E6;--white:#FFF0E6;--line:#E6D0C0}
+/* Local fonts scaled to the web fonts' width, so text does not jump when the web fonts arrive. */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Roboto");size-adjust:107%}
+@font-face{font-family:"Cormorant Fallback";src:local("Times New Roman"),local("Noto Serif");size-adjust:91%}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;font-weight:600}
+body{font-family:Inter,"Inter Fallback",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;line-height:1.1;font-weight:600}
 h1{font-size:clamp(2.2rem,5vw,3.5rem)}h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:.6rem}h3{font-size:1.35rem;margin-bottom:.4rem}
 a{color:var(--ink)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
@@ -21,7 +24,7 @@ section{padding:68px 0}
 /* hero: big heading with a gentle entrance animation */
 .hero{padding:84px 0 76px;background:var(--paper)}
 .page-hero{padding:72px 0 56px;background:var(--paper)}
-.hero h1{font-size:clamp(2.8rem,6.6vw,5.2rem);letter-spacing:-.01em}
+.hero h1{font-size:clamp(2.4rem,4.7vw,3.9rem);letter-spacing:-.01em}
 .page-hero h1{font-size:clamp(2.4rem,5vw,4rem)}
 .hero h1 .accent{color:var(--red)}
 /* hand-drawn underline: draws in when the heading scrolls into view (class added by js/main.js) */
@@ -102,9 +105,22 @@ footer.site a{color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:0}
 .photo-grid img{width:100%;height:180px;object-fit:cover;border-radius:10px;display:block}
+.photo-grid.large{margin-top:20px}.photo-grid.large img{height:auto;aspect-ratio:4/3}
 @media (max-width:640px){.photo-grid{grid-template-columns:1fr}}
 
+/* Photo rows with captions: three across; landscape photos (.wide) stack on phones. */
+.photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.photo-row img,.photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.photo-row.wide img{aspect-ratio:4/3}
+.photo{max-width:420px}
+figcaption{font-size:.88rem;margin-top:8px}
+@media (max-width:640px){.photo-row{gap:10px}.photo-row.wide{grid-template-columns:1fr}}
+
+/* Phones: keeps the home eyebrow on one line in the fallback font too, so the page does not jump. */
+@media (max-width:640px){.eyebrow{letter-spacing:.04em}}
+
 /* Campus card swap */
+section:has(> .wrap .swap-stage) { overflow-x: clip; }
 .campus-swap-section {
   padding: 3rem 1rem;
   display: flex;

@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "coralmontessori.in"
+        }
+      ],
+      "destination": "https://www.coralmontessori.in/:path*",
+      "permanent": true
+    }
+  ]
 }
