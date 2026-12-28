@@ -1,7 +1,7 @@
 # Coral Montessori website (preview v0.2)
 
 ## Run it
-Open `index.html` in a browser. For the news page, `content/news.js` is loaded directly, so no server is needed.
+Open `index.html` in a browser to see the home page. Page links use clean addresses (`/about`), so clicking between pages needs a local server that supports them, or the live site.
 
 ## Structure
 - `index.html`, `about.html`, `curriculum.html`, `programmes.html`, `campus.html`, `admissions.html`, `news.html`, `contact.html`: one file per page.
